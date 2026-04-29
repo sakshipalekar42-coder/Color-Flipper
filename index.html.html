@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<head>
+    <title>
+        Color Flipper
+    </title>
+    <style>
+        body{
+            text-align: center;
+            font-family:Georgia, 'Times New Roman', Times, serif;
+            color:whitesmoke;
+            text-decoration: underline;
+            text-shadow: 3px 5px black ;
+            transition: background-color 0.5s ease;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        button{
+            margin-top: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: bisque;
+            color: maroon;
+        }
+        button:hover{
+            background-color: maroon;
+            color: bisque;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Color Flipper</h1>
+        <p>Current Color:<span id="color">#ffffff</span></p>
+        <button id="btn">Flip Color</button>
+    </div>
+    <script>
+    const btn = document.getElementById("btn");
+const gradientText = document.getElementById("gradient");
+
+function getRandomColor() {
+  const letters = "0123456789ABCDEF";
+  let color = "#";
+  for (let i = 0; i < 6; i++) {
+    color += letters[Math.floor(Math.random() * 16)];
+  }
+  return color;
+}
+
+btn.addEventListener("click", () => {
+  const color1 = getRandomColor();
+  const color2 = getRandomColor();
+  const gradient = `linear-gradient(to right, ${color1}, ${color2})`;
+  
+  document.body.style.background = gradient;
+  gradientText.textContent = `${color1} → ${color2}`;
+});
+
+
+    </script>
+</body>
